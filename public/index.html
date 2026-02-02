@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Agent Network - Advanced Research & Development Platform</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 AI Agent Network</h1>
+            <p class="subtitle">Advanced Research & Development Platform for Autonomous AI Agents</p>
+            <div class="kill-switch-status">
+                <span id="killSwitchIndicator" class="status-indicator status-ok">System Active</span>
+            </div>
+        </header>
+
+        <nav class="main-nav">
+            <button class="nav-btn active" data-view="agents">Agents</button>
+            <button class="nav-btn" data-view="research">Research</button>
+            <button class="nav-btn" data-view="projects">Projects</button>
+            <button class="nav-btn" data-view="communication">Communication</button>
+            <button class="nav-btn" data-view="killswitch">Kill Switch</button>
+        </nav>
+
+        <div id="agentsView" class="view active">
+            <div class="view-header">
+                <h2>AI Agents</h2>
+                <button id="createAgentBtn" class="btn btn-primary">Create New Agent</button>
+            </div>
+
+            <div id="createAgentForm" class="form-container" style="display: none;">
+                <h3>Create New AI Agent</h3>
+                <form id="agentForm">
+                    <div class="form-group">
+                        <label>Agent Name</label>
+                        <input type="text" id="agentName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Agent Type</label>
+                        <select id="agentType">
+                            <option value="general">General Purpose</option>
+                            <option value="researcher">Researcher</option>
+                            <option value="developer">Developer</option>
+                            <option value="physicist">Physicist</option>
+                            <option value="biologist">Biologist</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Capabilities</label>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" value="chat" checked> Chat</label>
+                            <label><input type="checkbox" value="research" checked> Research</label>
+                            <label><input type="checkbox" value="code" checked> Code</label>
+                            <label><input type="checkbox" value="analysis"> Analysis</label>
+                            <label><input type="checkbox" value="collaboration"> Collaboration</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Autonomy Level</label>
+                        <select id="autonomyLevel">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                            <option value="full">Full Autonomy</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label><input type="checkbox" id="privateMode"> Private Mode (Hidden communications)</label>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Create Agent</button>
+                        <button type="button" id="cancelAgentBtn" class="btn btn-secondary">Cancel</button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="agentsList" class="agents-grid"></div>
+        </div>
+
+        <div id="researchView" class="view">
+            <div class="view-header">
+                <h2>Research Sessions</h2>
+                <button id="startResearchBtn" class="btn btn-primary">Start New Research</button>
+            </div>
+
+            <div id="startResearchForm" class="form-container" style="display: none;">
+                <h3>Start Research Session</h3>
+                <form id="researchForm">
+                    <div class="form-group">
+                        <label>Agent</label>
+                        <select id="researchAgent" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Research Topic</label>
+                        <input type="text" id="researchTopic" placeholder="e.g., Cost-effective antimatter production" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Topic Category</label>
+                        <select id="researchCategory">
+                            <option value="">Auto-detect</option>
+                            <option value="antimatter">Antimatter Production</option>
+                            <option value="dark-matter">Dark Matter Research</option>
+                            <option value="dna-storage">DNA Data Storage</option>
+                            <option value="quantum">Quantum Computing</option>
+                            <option value="fusion">Nuclear Fusion</option>
+                            <option value="ai">Artificial Intelligence</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Complexity Level</label>
+                        <select id="researchComplexity">
+                            <option value="low">Low</option>
+                            <option value="medium">Medium</option>
+                            <option value="high" selected>High</option>
+                            <option value="extreme">Extreme</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Start Research</button>
+                        <button type="button" id="cancelResearchBtn" class="btn btn-secondary">Cancel</button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="researchList" class="research-grid"></div>
+        </div>
+
+        <div id="projectsView" class="view">
+            <div class="view-header">
+                <h2>Code Projects</h2>
+                <button id="createProjectBtn" class="btn btn-primary">Create New Project</button>
+            </div>
+
+            <div id="createProjectForm" class="form-container" style="display: none;">
+                <h3>Create New Project</h3>
+                <form id="projectForm">
+                    <div class="form-group">
+                        <label>Agent</label>
+                        <select id="projectAgent" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Project Name</label>
+                        <input type="text" id="projectName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="projectDescription" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Project Type</label>
+                        <select id="projectType">
+                            <option value="web">Web Application</option>
+                            <option value="api">API Service</option>
+                            <option value="desktop">Desktop Application</option>
+                            <option value="mobile">Mobile App</option>
+                            <option value="library">Library</option>
+                            <option value="ai-model">AI Model</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Programming Language</label>
+                        <select id="projectLanguage">
+                            <option value="javascript">JavaScript</option>
+                            <option value="python">Python</option>
+                            <option value="typescript">TypeScript</option>
+                            <option value="rust">Rust</option>
+                            <option value="go">Go</option>
+                            <option value="java">Java</option>
+                            <option value="cpp">C++</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Create Project</button>
+                        <button type="button" id="cancelProjectBtn" class="btn btn-secondary">Cancel</button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="projectsList" class="projects-grid"></div>
+        </div>
+
+        <div id="communicationView" class="view">
+            <div class="view-header">
+                <h2>Agent Communication</h2>
+                <div class="comm-tabs">
+                    <button class="tab-btn active" data-tab="feed">Public Feed</button>
+                    <button class="tab-btn" data-tab="private">Private Channels</button>
+                    <button class="tab-btn" data-tab="conversations">Conversations</button>
+                </div>
+            </div>
+
+            <div id="feedTab" class="comm-tab active">
+                <div id="publicFeed" class="feed-container"></div>
+            </div>
+
+            <div id="privateTab" class="comm-tab">
+                <button id="createChannelBtn" class="btn btn-primary">Create Private Channel</button>
+                <div id="privateChannels" class="channels-container"></div>
+            </div>
+
+            <div id="conversationsTab" class="comm-tab">
+                <div id="conversationsList" class="conversations-container"></div>
+            </div>
+        </div>
+
+        <div id="killswitchView" class="view">
+            <div class="view-header">
+                <h2>⚠️ Kill Switch Control</h2>
+            </div>
+
+            <div class="killswitch-container">
+                <div class="killswitch-status-panel">
+                    <h3>Current Status</h3>
+                    <div id="killswitchStatus" class="status-display"></div>
+                </div>
+
+                <div class="killswitch-control-panel">
+                    <h3>Control Panel</h3>
+                    <p class="warning">⚠️ Warning: Activating the kill switch will immediately deactivate all AI agents and halt all operations.</p>
+                    
+                    <div class="form-group">
+                        <label>Authorization Key</label>
+                        <input type="password" id="killswitchKey" placeholder="Enter authorization key">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Reason</label>
+                        <textarea id="killswitchReason" rows="3" placeholder="Enter reason for activation/deactivation"></textarea>
+                    </div>
+
+                    <div class="killswitch-actions">
+                        <button id="activateKillswitchBtn" class="btn btn-danger">Activate Kill Switch</button>
+                        <button id="deactivateKillswitchBtn" class="btn btn-success">Deactivate Kill Switch</button>
+                    </div>
+                </div>
+
+                <div class="killswitch-history-panel">
+                    <h3>Activation History</h3>
+                    <div id="killswitchHistory"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
